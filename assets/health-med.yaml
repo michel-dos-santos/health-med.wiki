@@ -1,0 +1,616 @@
+openapi: 3.0.1
+info:
+  title: Health&Med
+  description: Projeto criado com intuido de viabilizar uma forma facil, segura e rápida para que o paciente tenha o seu prontuário médico sempre a sua disposição e consiga fazer agendamentos de consultas com médicos de qualquer especialidade... e por outro lado os médicos tenham um lugar único onde conseguem ver suas agendas de consultas e conseguir acessar o prontuário médico do paciente que terá a sua consulta...
+  version: 1.0.0
+servers:
+  - url: http://localhost:8010/api
+    description: Generated server url
+paths:
+  /v1/patients/{id}/scheduling:
+    post:
+      tags:
+        - Endpoint Patient
+      summary: Agendamento gerado
+      operationId: createdScheduling
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SchedulingInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que o agendamento foi gerado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchedulingOutputDTO'
+  /v1/patients/{id}/request-delete:
+    post:
+      tags:
+        - Endpoint Patient
+      summary: Persiste os dados da solicitação de exclusão dos dados do paciente
+      operationId: requestDeletePatientData
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Indica que a solicitação para exclusão dos dados do paciente foi executada com sucesso
+  /v1/patients/sign-up:
+    post:
+      tags:
+        - Endpoint Patient
+      summary: Persiste os dados do paciente
+      operationId: savePatient
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a criação do paciente foi executada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientOutputDTO'
+  /v1/patients/sign-in:
+    post:
+      tags:
+        - Endpoint Patient
+      summary: Identifica o paciente
+      operationId: identifierPatient
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentifierPatientInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que o paciente foi identificado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientOutputDTO'
+  /v1/doctors/{id}/schedule:
+    post:
+      tags:
+        - Endpoint Doctor
+      summary: Agenda disponibilizada
+      operationId: createdScheduleTime
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SchedulingInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a agenda foi disponibilizada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchedulingOutputDTO'
+  /v1/doctors/{id}/request-delete:
+    post:
+      tags:
+        - Endpoint Doctor
+      summary: Persiste os dados da solicitação de exclusão dos dados do médico
+      operationId: requestDeleteDoctorData
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Indica que a solicitação para exclusão dos dados do médico foi executada com sucesso
+  /v1/doctors/sign-up:
+    post:
+      tags:
+        - Endpoint Doctor
+      summary: Persiste os dados do médico
+      operationId: saveDoctor
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a criação do médico foi executada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DoctorOutputDTO'
+  /v1/doctors/sign-in:
+    post:
+      tags:
+        - Endpoint Doctor
+      summary: Identifica o médico
+      operationId: identifierDoctor
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentifierDoctorInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que o médico foi identificado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DoctorOutputDTO'
+  /v1/patients/{id}:
+    get:
+      tags:
+        - Endpoint Patient
+      summary: Obtem o paciente
+      operationId: getPatientById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Obtenção o paciente pelo identificador com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientOutputDTO'
+    patch:
+      tags:
+        - Endpoint Patient
+      summary: Persiste os dados do paciente
+      operationId: patchPatient
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientPatchInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a atualização do paciente foi executada com sucesso
+  /v1/doctors/{id}:
+    get:
+      tags:
+        - Endpoint Doctor
+      summary: Obtem o médico
+      operationId: getDoctorById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Obtenção o médico pelo identificador com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DoctorOutputDTO'
+    patch:
+      tags:
+        - Endpoint Doctor
+      summary: Persiste os dados do médico
+      operationId: patchDoctor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorPatchInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a atualização do médico foi executada com sucesso
+  /v1/doctors/{id}/schedule/{scheduleId}:
+    patch:
+      tags:
+        - Endpoint Doctor
+      summary: Persiste os dados da atualização da aprovação da agenda pelo médico
+      operationId: patchScheduleStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: scheduleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusScheduleInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a agenda foi ACEITA ou RECUSADA pelo médico foi atualizada com sucesso
+  /v1/doctors/{id}/schedule/{scheduleId}/edit:
+    patch:
+      tags:
+        - Endpoint Doctor
+      summary: Persiste os dados da atualização da agenda pelo médico
+      operationId: patchScheduleDateTime
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: scheduleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DateTimeScheduleInputDTO'
+        required: true
+      responses:
+        '200':
+          description: Indica que a agenda foi atualizada com sucesso
+  /v1/doctors:
+    get:
+      tags:
+        - Endpoint Doctor
+      summary: Consulta os médicos
+      operationId: getAllDoctors
+      responses:
+        '200':
+          description: Consulta os médicos com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DoctorNameOutputDTO'
+  /v1/doctors/{id}/schedule/{status}:
+    get:
+      tags:
+        - Endpoint Doctor
+      summary: Consulta agenda do médico
+      operationId: getAllScheduleByDoctorAndStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - DISPONIVEL
+              - GERADA
+              - ACEITA
+              - RECUSADA
+              - CONFIRMADA
+              - FINALIZADA
+      responses:
+        '200':
+          description: Consulta agenda do médico realizada com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SchedulingOutputDTO'
+components:
+  schemas:
+    SchedulingInputDTO:
+      required:
+        - crm
+        - dateTime
+      type: object
+      properties:
+        dateTime:
+          type: string
+        crm:
+          maxLength: 7
+          minLength: 7
+          type: string
+    DoctorDataOutputDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        cpf:
+          type: string
+        crm:
+          type: string
+        specialty:
+          type: string
+        value:
+          type: number
+          format: double
+    PatientDataOutputDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        cpf:
+          type: string
+    SchedulingOutputDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        dateTime:
+          type: string
+          format: date-time
+        link:
+          type: string
+        status:
+          type: string
+          enum:
+            - DISPONIVEL
+            - GERADA
+            - ACEITA
+            - RECUSADA
+            - CONFIRMADA
+            - FINALIZADA
+        patientData:
+          $ref: '#/components/schemas/PatientDataOutputDTO'
+        doctorData:
+          $ref: '#/components/schemas/DoctorDataOutputDTO'
+    PatientInputDTO:
+      required:
+        - cpf
+        - email
+        - name
+        - password
+        - phone
+      type: object
+      properties:
+        name:
+          maxLength: 50
+          minLength: 3
+          type: string
+        cpf:
+          type: string
+        email:
+          type: string
+        password:
+          maxLength: 99
+          minLength: 8
+          type: string
+        phone:
+          maxLength: 13
+          minLength: 12
+          type: string
+    PatientOutputDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        cpf:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        token:
+          type: string
+    IdentifierPatientInputDTO:
+      required:
+        - password
+        - username
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          maxLength: 99
+          minLength: 8
+          type: string
+    DoctorInputDTO:
+      required:
+        - cpf
+        - email
+        - name
+        - password
+        - phone
+        - specialties
+      type: object
+      properties:
+        name:
+          maxLength: 50
+          minLength: 3
+          type: string
+        cpf:
+          type: string
+        email:
+          type: string
+        password:
+          maxLength: 99
+          minLength: 8
+          type: string
+        phone:
+          maxLength: 13
+          minLength: 12
+          type: string
+        specialties:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialtyInputDTO'
+    SpecialtyInputDTO:
+      required:
+        - crm
+        - name
+        - value
+      type: object
+      properties:
+        name:
+          maxLength: 50
+          minLength: 3
+          type: string
+        crm:
+          maxLength: 7
+          minLength: 7
+          type: string
+        value:
+          minimum: 0
+          exclusiveMinimum: true
+          type: number
+          format: double
+    DoctorOutputDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        cpf:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        specialties:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialtyOutputDTO'
+    SpecialtyOutputDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        crm:
+          type: string
+        value:
+          type: number
+          format: double
+    IdentifierDoctorInputDTO:
+      required:
+        - password
+        - username
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          maxLength: 99
+          minLength: 8
+          type: string
+    PatientPatchInputDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        id:
+          type: string
+          format: uuid
+    DoctorPatchInputDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        id:
+          type: string
+          format: uuid
+    StatusScheduleInputDTO:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - DISPONIVEL
+            - GERADA
+            - ACEITA
+            - RECUSADA
+            - CONFIRMADA
+            - FINALIZADA
+    DateTimeScheduleInputDTO:
+      required:
+        - dateTime
+      type: object
+      properties:
+        dateTime:
+          type: string
+    DoctorNameOutputDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        specialties:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialtyOutputDTO'
